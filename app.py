@@ -170,7 +170,15 @@ st.markdown("<p class='subtitle'>Stop burning out. Let AI clear the clutter.</p>
 # --- SIDEBAR ---
 with st.sidebar:
     st.header("Configuration")
-    api_key = st.text_input("Gemini API Key", type="password", placeholder="Paste your key here...")
+    
+    # Check if the key exists in Streamlit secrets (for deployment)
+    if "GEMINI_API_KEY" in st.secrets:
+        api_key = st.secrets["GEMINI_API_KEY"]
+        st.success("API Key loaded securely ✅")
+    else:
+        # Fallback for local testing
+        api_key = st.text_input("Gemini API Key", type="password", placeholder="Paste your key here...")
+    
     st.markdown("---")
     st.caption("Built for Hackday Dec 2026 🏆")
 
